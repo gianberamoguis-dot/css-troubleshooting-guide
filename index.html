@@ -20,13 +20,13 @@ body {
 header {
   background: #123b5d;
   color: white;
-  padding: 32px 18px;
+  padding: 30px 18px;
   text-align: center;
 }
 
 header h1 {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: 27px;
 }
 
 header p {
@@ -45,7 +45,7 @@ header p {
   border-radius: 14px;
   padding: 20px;
   margin-bottom: 18px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 8px rgba(15,23,42,0.06);
 }
 
 h2, h3 {
@@ -63,7 +63,7 @@ h2, h3 {
 
 .topic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 14px;
 }
 
@@ -71,17 +71,16 @@ h2, h3 {
   border: 1px solid #dbe3ea;
   border-radius: 12px;
   padding: 16px;
-  background: #ffffff;
+  background: white;
 }
 
 .topic h3 {
   margin-top: 0;
-  font-size: 18px;
 }
 
 .topic p {
   color: #64748b;
-  min-height: 40px;
+  line-height: 1.5;
 }
 
 .category-label {
@@ -91,7 +90,6 @@ h2, h3 {
   font-size: 12px;
   font-weight: bold;
   margin-bottom: 12px;
-  letter-spacing: 0.5px;
 }
 
 .hardware {
@@ -118,12 +116,6 @@ button:hover {
   background: #1d587f;
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #60a5fa;
-  outline-offset: 2px;
-}
-
 .back-button {
   background: #64748b;
   margin-bottom: 14px;
@@ -137,33 +129,20 @@ input:focus-visible {
   display: block;
 }
 
-.guide h2 {
-  margin-top: 0;
-}
-
-.guide h3 {
-  margin-top: 24px;
-}
-
-.guide p {
+.guide p, .guide li {
   line-height: 1.6;
 }
 
 .guide li {
-  margin-bottom: 12px;
-  line-height: 1.6;
+  margin-bottom: 10px;
 }
 
-.info-box {
+.info-box, .reference {
   background: #f1f5f9;
   border-left: 4px solid #123b5d;
   padding: 14px;
   border-radius: 8px;
-  margin: 18px 0;
-}
-
-.info-box p {
-  margin: 6px 0;
+  margin-top: 18px;
 }
 
 .result-box {
@@ -184,33 +163,16 @@ input:focus-visible {
   margin-top: 18px;
 }
 
-.reference {
-  background: #f1f5f9;
-  border-left: 4px solid #123b5d;
-  padding: 14px;
-  border-radius: 8px;
-  margin-top: 20px;
-}
-
-.reference p {
-  margin: 8px 0;
-}
-
 .reference a {
   color: #1d4ed8;
   font-weight: bold;
   line-height: 1.6;
 }
 
-.reference a:hover {
-  color: #123b5d;
-}
-
 .no-results {
   display: none;
-  color: #64748b;
   text-align: center;
-  padding: 15px;
+  color: #64748b;
 }
 
 .footer {
@@ -220,9 +182,9 @@ input:focus-visible {
   padding: 20px;
 }
 
-@media (max-width: 500px) {
+@media(max-width:500px) {
   header h1 {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .container {
@@ -245,683 +207,435 @@ input:focus-visible {
 
 <div class="container">
 
-  <!-- HOME PAGE -->
+<!-- HOME PAGE -->
 
-  <section class="card" id="home">
+<section class="card" id="home">
 
-    <h2>Welcome, CSS Students! 👋</h2>
+  <h2>Welcome, CSS Students! 👋</h2>
 
-    <p>
-      This website provides simple and easy-to-follow guides
-      for identifying and troubleshooting common computer
-      hardware and software problems. It helps CSS students
-      understand the causes of computer problems and learn
-      the basic steps to solve them.
-    </p>
+  <p>
+    This website contains simple guides for common
+    computer hardware and software problems. It helps
+    CSS students identify problems and learn basic
+    troubleshooting steps.
+  </p>
 
-    <h3>How to Use This Guide</h3>
+  <h3>How to Use This Guide</h3>
 
-    <ol>
-      <li>Identify the computer problem you want to solve.</li>
-      <li>Search for the problem using the search bar.</li>
-      <li>Click the View Guide button.</li>
-      <li>Read the possible causes and follow the procedures.</li>
-      <li>Check the expected result after troubleshooting.</li>
-      <li>Use the reference link for additional information.</li>
-    </ol>
+  <ol>
+    <li>Choose a computer problem.</li>
+    <li>Search for the topic if needed.</li>
+    <li>Click View Guide.</li>
+    <li>Read and follow the steps.</li>
+    <li>Check the expected result.</li>
+  </ol>
 
-    <!-- SEARCH BAR -->
+  <input
+    type="search"
+    id="searchBox"
+    class="search"
+    placeholder="🔍 Search a computer problem..."
+  >
 
-    <input
-      type="search"
-      id="searchBox"
-      class="search"
-      placeholder="🔍 Search a computer problem..."
-      aria-label="Search computer problems"
-    >
+  <h2>🖥️ Troubleshooting Topics</h2>
 
-    <h2>🖥️ Troubleshooting Topics</h2>
+  <div class="topic-grid">
 
-    <div class="topic-grid" id="topicGrid">
+    <article class="topic"
+      data-search="keyboard not working keys typing hardware">
 
-      <!-- HARDWARE TOPIC 1 -->
-
-      <article
-        class="topic"
-        data-search="keyboard not working keyboard keys typing hardware"
-      >
-
-        <span class="category-label hardware">
-          HARDWARE
-        </span>
-
-        <h3>⌨️ Keyboard Not Working</h3>
-
-        <p>
-          Learn how to identify and troubleshoot a keyboard
-          that does not type or respond.
-        </p>
-
-        <button onclick="openGuide('keyboard')">
-          View Guide
-        </button>
-
-      </article>
-
-      <!-- HARDWARE TOPIC 2 -->
-
-      <article
-        class="topic"
-        data-search="monitor no display blank screen black screen monitor hardware"
-      >
-
-        <span class="category-label hardware">
-          HARDWARE
-        </span>
-
-        <h3>🖥️ Monitor No Display</h3>
-
-        <p>
-          Learn how to identify and troubleshoot a monitor
-          that shows a blank screen or no display.
-        </p>
-
-        <button onclick="openGuide('monitor')">
-          View Guide
-        </button>
-
-      </article>
-
-      <!-- SOFTWARE TOPIC -->
-
-      <article
-        class="topic"
-        data-search="computer running slowly slow performance software"
-      >
-
-        <span class="category-label software">
-          SOFTWARE
-        </span>
-
-        <h3>🐌 Computer Is Running Slowly</h3>
-
-        <p>
-          Learn how to improve computer performance when
-          programs take too long to open or respond.
-        </p>
-
-        <button onclick="openGuide('slow')">
-          View Guide
-        </button>
-
-      </article>
-
-    </div>
-
-    <p class="no-results" id="noResults">
-      No matching topic found. Try another search.
-    </p>
-
-  </section>
-
-
-  <!-- KEYBOARD NOT WORKING -->
-
-  <section class="card guide" id="keyboard">
-
-    <button class="back-button" onclick="goHome()">
-      ← Back to Topics
-    </button>
-
-    <br>
-
-    <span class="category-label hardware">
-      HARDWARE PROBLEM
-    </span>
-
-    <h2>⌨️ Keyboard Not Working</h2>
-
-    <p>
-      <strong>Problem:</strong>
-      The keyboard does not type letters, numbers, or symbols
-      when the keys are pressed. Sometimes, only certain keys
-      work while others do not respond.
-    </p>
-
-    <h3>📌 Description of the Problem</h3>
-
-    <p>
-      A keyboard is an important input device used to enter
-      information into a computer. When it stops working,
-      users cannot type properly or use some keyboard commands.
-      This problem may happen because of a loose connection,
-      a damaged cable, an inactive wireless connection, or
-      a problem with the keyboard itself.
-    </p>
-
-    <h3>🔍 Common Signs</h3>
-
-    <ul>
-      <li>The keyboard does not type anything.</li>
-      <li>Some keys do not respond when pressed.</li>
-      <li>The computer does not recognize the keyboard.</li>
-      <li>The keyboard suddenly stops working while in use.</li>
-    </ul>
-
-    <h3>⚙️ Possible Causes</h3>
-
-    <ul>
-      <li>
-        Loose Connection – The keyboard cable may not be
-        properly connected to the computer.
-      </li>
-
-      <li>
-        Faulty USB Port – The USB port may not properly
-        recognize the keyboard.
-      </li>
-
-      <li>
-        Wireless Connection Problem – A wireless keyboard
-        may have a weak connection or empty batteries.
-      </li>
-
-      <li>
-        Damaged Keyboard – The keyboard may have damaged
-        keys, cables, or internal components.
-      </li>
-    </ul>
-
-    <h3>🛠️ Step-by-Step Troubleshooting Procedure</h3>
-
-    <ol>
-
-      <li>
-        <strong>Check the keyboard connection.</strong>
-        <p>
-          Look at the keyboard cable and make sure it is
-          properly connected to the computer's USB port.
-          If it is wireless, check its connection and batteries.
-        </p>
-      </li>
-
-      <li>
-        <strong>Unplug and plug it back in.</strong>
-        <p>
-          If you are using a wired keyboard, carefully remove
-          the USB connector and connect it again. Make sure
-          it is inserted properly. For wireless keyboards,
-          reconnect the wireless receiver if needed.
-        </p>
-      </li>
-
-      <li>
-        <strong>Test the keyboard again.</strong>
-        <p>
-          Open a text editor, such as Notepad, and try typing
-          some letters and numbers. Check if all the keys
-          are responding properly.
-        </p>
-      </li>
-
-      <li>
-        <strong>Try another USB port if necessary.</strong>
-        <p>
-          If the keyboard still does not work, connect it
-          to another available USB port and test it again.
-        </p>
-      </li>
-
-      <li>
-        <strong>Ask for further assistance.</strong>
-        <p>
-          If the keyboard still does not respond, inform
-          your teacher or ask a qualified technician to
-          check the device.
-        </p>
-      </li>
-
-    </ol>
-
-    <div class="result-box">
-      <strong>✅ Expected Result:</strong>
-      <p>
-        The keyboard should be recognized by the computer
-        and should allow the user to type letters, numbers,
-        and other characters normally.
-      </p>
-    </div>
-
-    <div class="warning">
-      ⚠️ Do not force the keyboard connector into the USB
-      port. Check the connection carefully to avoid damaging it.
-    </div>
-
-    <!-- KEYBOARD REFERENCE -->
-
-    <div class="reference">
-
-      <h3>📚 Reference</h3>
+      <span class="category-label hardware">HARDWARE</span>
+      <h3>⌨️ Keyboard Not Working</h3>
 
       <p>
-        <strong>Source:</strong> Microsoft Support
+        Learn what to do when a keyboard does not type
+        or respond.
       </p>
+
+      <button onclick="openGuide('keyboard')">
+        View Guide
+      </button>
+    </article>
+
+    <article class="topic"
+      data-search="monitor no display blank black screen hardware">
+
+      <span class="category-label hardware">HARDWARE</span>
+      <h3>🖥️ Monitor No Display</h3>
 
       <p>
-        <a
-          href="https://support.microsoft.com/en-us/windows/hardware/input-devices/mouse-and-keyboard-problems-in-windows"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Mouse and Keyboard Problems in Windows
-        </a>
+        Learn how to check a monitor that shows
+        a blank screen.
       </p>
+
+      <button onclick="openGuide('monitor')">
+        View Guide
+      </button>
+    </article>
+
+    <article class="topic"
+      data-search="computer running slowly slow performance software">
+
+      <span class="category-label software">SOFTWARE</span>
+      <h3>🐌 Computer Is Running Slowly</h3>
 
       <p>
-        This article explains how to check keyboard
-        connections, USB ports, wireless connections,
-        batteries, and other common keyboard problems.
-        It provides additional troubleshooting information
-        for Windows users.
+        Learn simple ways to improve a slow computer.
       </p>
 
-    </div>
-
-  </section>
-
-
-  <!-- MONITOR NO DISPLAY -->
-
-  <section class="card guide" id="monitor">
-
-    <button class="back-button" onclick="goHome()">
-      ← Back to Topics
-    </button>
-
-    <br>
-
-    <span class="category-label hardware">
-      HARDWARE PROBLEM
-    </span>
-
-    <h2>🖥️ Monitor No Display</h2>
-
-    <p>
-      <strong>Problem:</strong>
-      The computer is turned on, but the monitor shows
-      a blank or black screen. Nothing appears on the
-      display even though the computer is running.
-    </p>
-
-    <h3>📌 Description of the Problem</h3>
-
-    <p>
-      A monitor is an output device that displays information
-      from the computer. When the monitor has no display,
-      users cannot see the desktop, programs, or other
-      information on the screen. This problem may happen
-      because of a loose display cable, an incorrect
-      monitor input source, or a problem with the monitor
-      or computer's display connection.
-    </p>
-
-    <h3>🔍 Common Signs</h3>
-
-    <ul>
-      <li>The monitor shows a black or blank screen.</li>
-      <li>The computer turns on, but nothing appears on the monitor.</li>
-      <li>The monitor displays a "No Signal" message.</li>
-      <li>The monitor does not show the computer desktop.</li>
-    </ul>
-
-    <h3>⚙️ Possible Causes</h3>
-
-    <ul>
-
-      <li>
-        Loose Display Cable – The HDMI, VGA, or DisplayPort
-        cable may not be properly connected.
-      </li>
-
-      <li>
-        Incorrect Input Source – The monitor may be set
-        to the wrong input, such as HDMI or VGA.
-      </li>
-
-      <li>
-        Monitor Power Problem – The monitor may not be
-        properly connected to a power source or turned on.
-      </li>
-
-      <li>
-        Damaged Display Cable – The cable may be damaged
-        and unable to transmit the display signal.
-      </li>
-
-    </ul>
-
-    <h3>🛠️ Step-by-Step Troubleshooting Procedure</h3>
-
-    <ol>
-
-      <li>
-        <strong>Turn off the computer and monitor.</strong>
-        <p>
-          Save your work if possible, then shut down the
-          computer properly. Turn off the monitor before
-          checking the display cable.
-        </p>
-      </li>
-
-      <li>
-        <strong>Disconnect the display cable.</strong>
-        <p>
-          Carefully disconnect the display cable from the
-          computer and monitor. Check the cable and
-          connectors for visible damage.
-        </p>
-      </li>
-
-      <li>
-        <strong>Reconnect the display cable.</strong>
-        <p>
-          Connect the display cable properly to the
-          computer and monitor. Make sure both ends
-          are securely connected.
-        </p>
-      </li>
-
-      <li>
-        <strong>Check the monitor input source.</strong>
-        <p>
-          Turn on the monitor and check if the selected
-          input source matches the cable being used,
-          such as HDMI, VGA, or DisplayPort.
-        </p>
-      </li>
-
-      <li>
-        <strong>Turn on the computer and test the display.</strong>
-        <p>
-          Turn on the computer and wait for the screen
-          to appear. Check if the monitor displays the
-          computer's desktop normally.
-        </p>
-      </li>
-
-      <li>
-        <strong>Ask for further assistance.</strong>
-        <p>
-          If the monitor still shows no display, inform
-          your teacher or ask a qualified technician
-          to check the monitor, cable, and computer.
-        </p>
-      </li>
-
-    </ol>
-
-    <div class="result-box">
-      <strong>✅ Expected Result:</strong>
-      <p>
-        The monitor should receive the display signal
-        from the computer and show the desktop or other
-        information on the screen.
-      </p>
-    </div>
-
-    <div class="warning">
-      ⚠️ Always turn off the computer and monitor before
-      disconnecting the display cable. Do not force the
-      connector into the port.
-    </div>
-
-    <!-- MONITOR REFERENCE -->
-
-    <div class="reference">
-
-      <h3>📚 Reference</h3>
-
-      <p>
-        <strong>Source:</strong> Microsoft Support
-      </p>
-
-      <p>
-        <a
-          href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Troubleshooting Blank Screens in Windows
-        </a>
-      </p>
-
-      <p>
-        This article explains common causes of blank
-        screens in Windows. It recommends checking
-        monitor connections, making sure the monitor
-        is connected and powered on, and ensuring that
-        display cables are securely connected.
-      </p>
-
-      <p>
-        <a
-          href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshoot-external-monitor-connections-in-windows"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Troubleshoot External Monitor Connections in Windows
-        </a>
-      </p>
-
-      <p>
-        This article provides additional information
-        about checking display cables, trying another
-        cable or display port, and troubleshooting
-        external monitor connection problems.
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- COMPUTER RUNNING SLOWLY -->
-
-  <section class="card guide" id="slow">
-
-    <button class="back-button" onclick="goHome()">
-      ← Back to Topics
-    </button>
-
-    <br>
-
-    <span class="category-label software">
-      SOFTWARE PROBLEM
-    </span>
-
-    <h2>🐌 Computer Is Running Slowly</h2>
-
-    <p>
-      <strong>Problem:</strong>
-      The computer takes a long time to start, open programs,
-      load files, or respond to commands. Even simple tasks
-      may take longer than usual to complete.
-    </p>
-
-    <h3>📌 Description of the Problem</h3>
-
-    <p>
-      A slow computer is a common problem that affects
-      how quickly a user can perform different tasks.
-      Programs may take too long to open, and the computer
-      may become unresponsive when several applications
-      are running at the same time.
-    </p>
-
-    <p>
-      This problem can happen when too many programs are
-      open, unnecessary applications are running in the
-      background, or the computer has limited available
-      storage space.
-    </p>
-
-    <h3>🔍 Common Signs</h3>
-
-    <ul>
-      <li>The computer takes a long time to start.</li>
-      <li>Programs open very slowly.</li>
-      <li>The computer freezes or responds late.</li>
-      <li>Switching between applications takes longer.</li>
-      <li>Simple tasks take more time than usual.</li>
-    </ul>
-
-    <h3>⚙️ Possible Causes</h3>
-
-    <ul>
-
-      <li>
-        Too Many Open Programs – Running many applications
-        at the same time can use too much computer memory
-        and processing power.
-      </li>
-
-      <li>
-        Background Applications – Some programs continue
-        running even when the user is not actively using them.
-      </li>
-
-      <li>
-        Low Storage Space – A computer with very little
-        available storage may experience performance problems.
-      </li>
-
-      <li>
-        Temporary System Problems – The computer may need
-        a restart to refresh its running programs and processes.
-      </li>
-
-    </ul>
-
-    <h3>🛠️ Step-by-Step Troubleshooting Procedure</h3>
-
-    <ol>
-
-      <li>
-        <strong>Close unused programs.</strong>
-        <p>
-          Look at the programs currently open on the computer.
-          Close applications that you are not using anymore.
-          This helps free up computer resources.
-        </p>
-      </li>
-
-      <li>
-        <strong>Restart the computer.</strong>
-        <p>
-          Save your important work first. Then click the
-          Start menu, select Power, and choose Restart.
-          Wait until the computer starts again.
-        </p>
-      </li>
-
-      <li>
-        <strong>Check if it runs faster.</strong>
-        <p>
-          After restarting, open a program and observe
-          how quickly it responds. Check if the computer
-          performs better than before.
-        </p>
-      </li>
-
-      <li>
-        <strong>Check the available storage space.</strong>
-        <p>
-          Open Settings, go to System, and select Storage.
-          Check whether the computer has enough free space.
-          Do not delete important personal or system files.
-        </p>
-      </li>
-
-      <li>
-        <strong>Ask for further assistance.</strong>
-        <p>
-          If the computer is still slow after following
-          these steps, inform your teacher or ask a
-          qualified technician to check it.
-        </p>
-      </li>
-
-    </ol>
-
-    <div class="result-box">
-      <strong>✅ Expected Result:</strong>
-      <p>
-        The computer should respond more quickly, programs
-        should open more smoothly, and simple tasks should
-        become easier to perform.
-      </p>
-    </div>
-
-    <div class="warning">
-      ⚠️ Do not delete important system files or install
-      unknown programs. Always save your work before
-      restarting the computer.
-    </div>
-
-    <!-- SOFTWARE REFERENCE -->
-
-    <div class="reference">
-
-      <h3>📚 Reference</h3>
-
-      <p>
-        <strong>Source:</strong> Microsoft Support
-      </p>
-
-      <p>
-        <a
-          href="https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Tips to Improve PC Performance in Windows
-        </a>
-      </p>
-
-      <p>
-        This article explains common reasons why a
-        computer becomes slow. It also provides ways
-        to improve performance, such as closing unused
-        applications, restarting the computer, checking
-        storage space, and managing background programs.
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- FOOTER -->
-
-  <div class="footer">
-
-    <p>CSS Troubleshooting Guide</p>
-
-    <p>
-      Educational learning resource for CSS students.
-    </p>
-
-    <p><strong>Made by CSS Grade 12-TVL-B</strong></p>
+      <button onclick="openGuide('slow')">
+        View Guide
+      </button>
+    </article>
 
   </div>
+
+  <p class="no-results" id="noResults">
+    No matching topic found.
+  </p>
+
+</section>
+
+
+<!-- KEYBOARD GUIDE -->
+
+<section class="card guide" id="keyboard">
+
+  <button class="back-button" onclick="goHome()">
+    ← Back to Topics
+  </button>
+
+  <br>
+
+  <span class="category-label hardware">HARDWARE PROBLEM</span>
+
+  <h2>⌨️ Keyboard Not Working</h2>
+
+  <p>
+    <strong>Problem:</strong>
+    The keyboard does not type or some keys do not respond.
+  </p>
+
+  <h3>📌 Description</h3>
+
+  <p>
+    A keyboard is an input device used for typing.
+    It may stop working because of a loose connection,
+    a faulty USB port, or a problem with the keyboard.
+  </p>
+
+  <h3>🔍 Common Signs</h3>
+
+  <ul>
+    <li>No letters appear when typing.</li>
+    <li>Some keys do not work.</li>
+    <li>The computer does not detect the keyboard.</li>
+  </ul>
+
+  <h3>⚙️ Possible Causes</h3>
+
+  <ul>
+    <li>Loose USB connection.</li>
+    <li>Faulty USB port.</li>
+    <li>Weak wireless connection or batteries.</li>
+    <li>Damaged keyboard.</li>
+  </ul>
+
+  <h3>🛠️ Troubleshooting Steps</h3>
+
+  <ol>
+    <li>
+      <strong>Check the connection.</strong>
+      <p>Make sure the keyboard is properly connected.</p>
+    </li>
+
+    <li>
+      <strong>Reconnect the keyboard.</strong>
+      <p>Unplug and plug it back into the USB port.</p>
+    </li>
+
+    <li>
+      <strong>Test the keys.</strong>
+      <p>Open Notepad and try typing letters and numbers.</p>
+    </li>
+
+    <li>
+      <strong>Try another USB port.</strong>
+      <p>Check if the keyboard works in another port.</p>
+    </li>
+
+    <li>
+      <strong>Ask for assistance.</strong>
+      <p>Ask your teacher or a technician if it still does not work.</p>
+    </li>
+  </ol>
+
+  <div class="result-box">
+    <strong>✅ Expected Result:</strong>
+    <p>The keyboard should work and allow normal typing.</p>
+  </div>
+
+  <div class="warning">
+    ⚠️ Do not force the keyboard connector into the USB port.
+  </div>
+
+  <div class="reference">
+    <h3>📚 Reference</h3>
+
+    <p><strong>Source:</strong> Microsoft Support</p>
+
+    <a href="https://support.microsoft.com/en-us/windows/hardware/input-devices/mouse-and-keyboard-problems-in-windows"
+       target="_blank" rel="noopener noreferrer">
+      Mouse and Keyboard Problems in Windows
+    </a>
+
+    <p>
+      This reference provides help with keyboard connections,
+      USB ports, wireless connections, and other keyboard problems.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- MONITOR GUIDE -->
+
+<section class="card guide" id="monitor">
+
+  <button class="back-button" onclick="goHome()">
+    ← Back to Topics
+  </button>
+
+  <br>
+
+  <span class="category-label hardware">HARDWARE PROBLEM</span>
+
+  <h2>🖥️ Monitor No Display</h2>
+
+  <p>
+    <strong>Problem:</strong>
+    The computer is on, but the monitor shows a blank
+    screen or a "No Signal" message.
+  </p>
+
+  <h3>📌 Description</h3>
+
+  <p>
+    A monitor is an output device that displays computer
+    information. A loose cable, wrong input source, or
+    power problem may cause no display.
+  </p>
+
+  <h3>🔍 Common Signs</h3>
+
+  <ul>
+    <li>The screen is black or blank.</li>
+    <li>The monitor shows "No Signal."</li>
+    <li>The computer is on but nothing appears.</li>
+  </ul>
+
+  <h3>⚙️ Possible Causes</h3>
+
+  <ul>
+    <li>Loose HDMI or VGA cable.</li>
+    <li>Wrong monitor input source.</li>
+    <li>Monitor is not powered on.</li>
+    <li>Damaged display cable.</li>
+  </ul>
+
+  <h3>🛠️ Troubleshooting Steps</h3>
+
+  <ol>
+    <li>
+      <strong>Turn off the devices.</strong>
+      <p>Save your work and turn off the computer and monitor.</p>
+    </li>
+
+    <li>
+      <strong>Check the display cable.</strong>
+      <p>Look for loose connections or visible damage.</p>
+    </li>
+
+    <li>
+      <strong>Reconnect the cable.</strong>
+      <p>Make sure both ends are properly connected.</p>
+    </li>
+
+    <li>
+      <strong>Check the input source.</strong>
+      <p>Select the correct input, such as HDMI or VGA.</p>
+    </li>
+
+    <li>
+      <strong>Test the monitor.</strong>
+      <p>Turn on the devices and check if the screen displays properly.</p>
+    </li>
+
+    <li>
+      <strong>Ask for assistance.</strong>
+      <p>Ask your teacher or a technician if there is still no display.</p>
+    </li>
+  </ol>
+
+  <div class="result-box">
+    <strong>✅ Expected Result:</strong>
+    <p>The monitor should display the computer screen normally.</p>
+  </div>
+
+  <div class="warning">
+    ⚠️ Turn off the computer and monitor before disconnecting cables.
+  </div>
+
+  <div class="reference">
+    <h3>📚 References</h3>
+
+    <p><strong>Source:</strong> Microsoft Support</p>
+
+    <p>
+      <a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows"
+         target="_blank" rel="noopener noreferrer">
+        Troubleshooting Blank Screens in Windows
+      </a>
+    </p>
+
+    <p>
+      This guide explains common blank screen problems
+      and checking monitor connections.
+    </p>
+
+    <p>
+      <a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshoot-external-monitor-connections-in-windows"
+         target="_blank" rel="noopener noreferrer">
+        Troubleshoot External Monitor Connections in Windows
+      </a>
+    </p>
+
+    <p>
+      This guide provides help with display cables,
+      ports, and external monitor connections.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- SLOW COMPUTER GUIDE -->
+
+<section class="card guide" id="slow">
+
+  <button class="back-button" onclick="goHome()">
+    ← Back to Topics
+  </button>
+
+  <br>
+
+  <span class="category-label software">SOFTWARE PROBLEM</span>
+
+  <h2>🐌 Computer Is Running Slowly</h2>
+
+  <p>
+    <strong>Problem:</strong>
+    The computer takes too long to start, open programs,
+    or respond to commands.
+  </p>
+
+  <h3>📌 Description</h3>
+
+  <p>
+    A slow computer can make tasks difficult to finish.
+    This may happen because too many programs are running,
+    background applications are active, or storage space is low.
+  </p>
+
+  <h3>🔍 Common Signs</h3>
+
+  <ul>
+    <li>Slow startup.</li>
+    <li>Programs take too long to open.</li>
+    <li>The computer freezes or responds slowly.</li>
+  </ul>
+
+  <h3>⚙️ Possible Causes</h3>
+
+  <ul>
+    <li>Too many open programs.</li>
+    <li>Unnecessary background applications.</li>
+    <li>Low storage space.</li>
+    <li>Temporary system problems.</li>
+  </ul>
+
+  <h3>🛠️ Troubleshooting Steps</h3>
+
+  <ol>
+    <li>
+      <strong>Close unused programs.</strong>
+      <p>Close applications that you are not using.</p>
+    </li>
+
+    <li>
+      <strong>Restart the computer.</strong>
+      <p>Save your work, then select Restart from the Start menu.</p>
+    </li>
+
+    <li>
+      <strong>Check the performance.</strong>
+      <p>Open a program and see if the computer responds faster.</p>
+    </li>
+
+    <li>
+      <strong>Check storage space.</strong>
+      <p>Go to Settings, select System, then Storage.</p>
+    </li>
+
+    <li>
+      <strong>Ask for assistance.</strong>
+      <p>Ask your teacher or a technician if the problem continues.</p>
+    </li>
+  </ol>
+
+  <div class="result-box">
+    <strong>✅ Expected Result:</strong>
+    <p>The computer should respond faster and open programs more smoothly.</p>
+  </div>
+
+  <div class="warning">
+    ⚠️ Do not delete important system files or install unknown programs.
+  </div>
+
+  <div class="reference">
+    <h3>📚 Reference</h3>
+
+    <p><strong>Source:</strong> Microsoft Support</p>
+
+    <a href="https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows"
+       target="_blank" rel="noopener noreferrer">
+      Tips to Improve PC Performance in Windows
+    </a>
+
+    <p>
+      This reference explains ways to improve computer
+      performance, including closing unused applications,
+      checking storage space, and managing programs.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+  <p>CSS Troubleshooting Guide</p>
+  <p>Educational learning resource for CSS students.</p>
+  <p><strong>Made by CSS Grade 12-TVL-B</strong></p>
+</div>
 
 </div>
 
 
 <script>
 
-// OPEN SELECTED GUIDE
-
+// OPEN GUIDE
 function openGuide(id) {
 
   document.querySelectorAll(".guide").forEach(function(guide) {
@@ -932,17 +646,15 @@ function openGuide(id) {
 
   var selectedGuide = document.getElementById(id);
 
-  if (selectedGuide) {
+  if (selectedGuide && selectedGuide.classList.contains("guide")) {
     selectedGuide.classList.add("active");
-    window.location.hash = id;
+    history.replaceState(null, "", "#" + id);
     window.scrollTo(0, 0);
   }
-
 }
 
 
-// RETURN TO HOME PAGE
-
+// BACK TO HOME
 function goHome() {
 
   document.querySelectorAll(".guide").forEach(function(guide) {
@@ -958,15 +670,18 @@ function goHome() {
   );
 
   window.scrollTo(0, 0);
-
 }
 
 
-// OPEN GUIDE USING URL
-
+// LOAD GUIDE FROM URL OR QR CODE
 function loadGuideFromURL() {
 
   var id = window.location.hash.substring(1);
+
+  if (id === "") {
+    goHome();
+    return;
+  }
 
   var guide = document.getElementById(id);
 
@@ -975,46 +690,38 @@ function loadGuideFromURL() {
   } else {
     goHome();
   }
-
 }
 
 
-// SEARCH FUNCTION
+// SEARCH TOPICS
+document.getElementById("searchBox").addEventListener("input", function() {
 
-document
-  .getElementById("searchBox")
-  .addEventListener("input", function() {
+  var search = this.value.toLowerCase().trim();
+  var topics = document.querySelectorAll(".topic");
+  var count = 0;
 
-    var search = this.value.toLowerCase().trim();
+  topics.forEach(function(topic) {
 
-    var topics = document.querySelectorAll(".topic");
+    var text = topic.dataset.search.toLowerCase();
 
-    var count = 0;
-
-    topics.forEach(function(topic) {
-
-      var text = topic.dataset.search.toLowerCase();
-
-      if (text.includes(search)) {
-        topic.style.display = "block";
-        count++;
-      } else {
-        topic.style.display = "none";
-      }
-
-    });
-
-    document.getElementById("noResults").style.display =
-      count === 0 ? "block" : "none";
+    if (text.includes(search)) {
+      topic.style.display = "block";
+      count++;
+    } else {
+      topic.style.display = "none";
+    }
 
   });
 
+  document.getElementById("noResults").style.display =
+    count === 0 ? "block" : "none";
+});
 
-// DETECT URL CHANGES
 
+// CHECK URL CHANGES
 window.addEventListener("hashchange", loadGuideFromURL);
 
-loadGuideFromURL();
+document.addEventListener("DOMContentLoaded", loadGuideFromURL);
 
 </script>
 
