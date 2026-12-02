@@ -889,4 +889,134 @@ input:focus-visible {
       </p>
 
       <p>
-        This article explains common r
+          This article explains common reasons why a
+        computer becomes slow. It also provides ways
+        to improve performance, such as closing unused
+        applications, restarting the computer, checking
+        storage space, and managing background programs.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+
+    <p>CSS Troubleshooting Guide</p>
+
+    <p>
+      Educational learning resource for CSS students.
+    </p>
+
+    <p><strong>Made by CSS Grade 12-TVL-B</strong></p>
+
+  </div>
+
+</div>
+
+
+<script>
+
+// OPEN SELECTED GUIDE
+
+function openGuide(id) {
+
+  document.querySelectorAll(".guide").forEach(function(guide) {
+    guide.classList.remove("active");
+  });
+
+  document.getElementById("home").style.display = "none";
+
+  var selectedGuide = document.getElementById(id);
+
+  if (selectedGuide) {
+    selectedGuide.classList.add("active");
+    window.location.hash = id;
+    window.scrollTo(0, 0);
+  }
+
+}
+
+
+// RETURN TO HOME PAGE
+
+function goHome() {
+
+  document.querySelectorAll(".guide").forEach(function(guide) {
+    guide.classList.remove("active");
+  });
+
+  document.getElementById("home").style.display = "block";
+
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.search
+  );
+
+  window.scrollTo(0, 0);
+
+}
+
+
+// OPEN GUIDE USING URL
+
+function loadGuideFromURL() {
+
+  var id = window.location.hash.substring(1);
+
+  var guide = document.getElementById(id);
+
+  if (guide && guide.classList.contains("guide")) {
+    openGuide(id);
+  } else {
+    goHome();
+  }
+
+}
+
+
+// SEARCH FUNCTION
+
+document
+  .getElementById("searchBox")
+  .addEventListener("input", function() {
+
+    var search = this.value.toLowerCase().trim();
+
+    var topics = document.querySelectorAll(".topic");
+
+    var count = 0;
+
+    topics.forEach(function(topic) {
+
+      var text = topic.dataset.search.toLowerCase();
+
+      if (text.includes(search)) {
+        topic.style.display = "block";
+        count++;
+      } else {
+        topic.style.display = "none";
+      }
+
+    });
+
+    document.getElementById("noResults").style.display =
+      count === 0 ? "block" : "none";
+
+  });
+
+
+// DETECT URL CHANGES
+
+window.addEventListener("hashchange", loadGuideFromURL);
+
+loadGuideFromURL();
+
+</script>
+
+</body>
+</html>
